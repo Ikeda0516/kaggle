@@ -1,0 +1,10 @@
+# 11-26 H-MULTIARM-4 (PLAN.md): the molecular-networking stage (cell 14, _NNET) on top of c = p0_apx6_nn02; 'base' = unchanged
+c	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+c_armbase	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_ARM = "D"=>_NNET_ARM = "base"
+c_armA	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_ARM = "D"=>_NNET_ARM = "A"
+c_armB	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_ARM = "D"=>_NNET_ARM = "B"
+c_armC	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_ARM = "D"=>_NNET_ARM = "C"
+c_libk3	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_LIB_K = 5          # fixed nodes kept per query=>_NNET_LIB_K = 3
+c_libk10	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_LIB_K = 5          # fixed nodes kept per query=>_NNET_LIB_K = 10
+c_oe0	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_OFF_EDIT = 0.5     # edge weight factor when the precursor difference is no known edit=>_NNET_OFF_EDIT = 0.0
+c_oe1	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_NNET_OFF_EDIT = 0.5     # edge weight factor when the precursor difference is no known edit=>_NNET_OFF_EDIT = 1.0

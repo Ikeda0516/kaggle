@@ -1,0 +1,37 @@
+# 11-24 H-MULTIARM-1 (PLAN.md): post-processing arms of the 0.505 notebook in one run (tools/multiarm.py); 'base' = unchanged
+replay8	@8
+phys0	PHYSICAL = True=>PHYSICAL = False
+prov1	PROVENANCE = False=>PROVENANCE = True
+frag0	FRAG_ON_V2 = True=>FRAG_ON_V2 = False
+v8both	V8 = 'MASS'                   # 'MASS' | 'RR' | 'BOTH' | 'BASE' (the Version 22 rule exactly)=>V8 = 'BOTH'
+v8rr	V8 = 'MASS'                   # 'MASS' | 'RR' | 'BOTH' | 'BASE' (the Version 22 rule exactly)=>V8 = 'RR'
+v8base	V8 = 'MASS'                   # 'MASS' | 'RR' | 'BOTH' | 'BASE' (the Version 22 rule exactly)=>V8 = 'BASE'
+v8both_a05	V8 = 'MASS'                   # 'MASS' | 'RR' | 'BOTH' | 'BASE' (the Version 22 rule exactly)=>V8 = 'BOTH'	RR8_ALPHA = 1.0               # weight of the reranker against the list's own order (z-scores)=>RR8_ALPHA = 0.5
+massw0	MASS_CENTER, MASS_FREE, MASS_FULL, MASS_W = -1.5, 3.0, 8.0, 0.15   # ppm of (exact - neutral)/neutral; above NP_W 0.12=>MASS_CENTER, MASS_FREE, MASS_FULL, MASS_W = -1.5, 3.0, 8.0, 0.0
+massw03	MASS_CENTER, MASS_FREE, MASS_FULL, MASS_W = -1.5, 3.0, 8.0, 0.15   # ppm of (exact - neutral)/neutral; above NP_W 0.12=>MASS_CENTER, MASS_FREE, MASS_FULL, MASS_W = -1.5, 3.0, 8.0, 0.30
+pop0	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.0, 0.12, 0.12
+np0	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.0
+spec0	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.12, 0.0, 0.12
+prior2x	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.24, 0.24, 0.24
+gate070	LIB_HIT_GATE = 0.78=>LIB_HIT_GATE = 0.70
+gate090	LIB_HIT_GATE = 0.78=>LIB_HIT_GATE = 0.90
+pin0	PIN_OLD_LEADER = True=>PIN_OLD_LEADER = False
+ofill0	OUTSIDER_FILL = True=>OUTSIDER_FILL = False
+nnet0	_NNET_ON = True=>_NNET_ON = False
+nnlam02	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+nnlam05	_NNET_LAM = 0.35=>_NNET_LAM = 0.5
+nnlock0	_NNET_LOCK1 = True=>_NNET_LOCK1 = False
+apx_tau085	    TAU = 0.80          # Minimum cosine similarity for direct Rank-1 hit=>    TAU = 0.85
+apx_t2off	    TIER2_TAU = 0.72    # ours: [TIER2_TAU, TAU) -> rank 2 (rank 1 kept)=>    TIER2_TAU = 0.80
+apx_k6	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6
+p5off	_P5_BUDGET_S = 5400.0           # whole step in the scoring run (rerun + merge); past it the parent file is kept=>_P5_BUDGET_S = 0.0
+f3off	_F3_BUDGET_S = 2400.0           # scoring stops after this many seconds; later molecules keep the parent list=>_F3_BUDGET_S = 0.0
+f3keep1	_F3_KEEP = 2                    # parent ranks 1 and 2 never move=>_F3_KEEP = 1
+ap0	_AP_ON = True=>_AP_ON = False
+aplam1	_AP_LAM = 0.5            # weight of the pattern log-likelihood=>_AP_LAM = 1.0
+apkeep0	_AP_KEEP1 = True        # True: rank 1 never changes (ranks 2-25 re-ordered only)=>_AP_KEEP1 = False
+uniq0	_UNIQ_ON = True=>_UNIQ_ON = False
+npx0	_NPX_ON = True=>_NPX_ON = False
+npxr1off	_NPX_RANK1 = True=>_NPX_RANK1 = False
+ex0	_EX_ON = True=>_EX_ON = False
+extb0	_EX_TIER_B = True=>_EX_TIER_B = False

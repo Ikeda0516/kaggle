@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob",
+        "hooks": [
+          { "type": "command", "command": "python3 /mnt/c/Users/xlq/large/kg/casmi/tools/hooks/casmi_guard.py", "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}

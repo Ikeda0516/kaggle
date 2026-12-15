@@ -1,0 +1,4 @@
+# The first rows of train.parquet, to try the plumbing
+name: smoke
+train: ${paths.data}/train.parquet
+rows: 20000

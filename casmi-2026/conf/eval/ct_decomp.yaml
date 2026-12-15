@@ -1,0 +1,6 @@
+# exp/2026-11-28/ct_decomp.py -> oof/ctdec_<tag>.parquet
+kind: ct_decomp
+tag: ${name}
+sets: null
+ref: rr_chain
+arms: [rr_keep, rr_drop, rr_drop0]

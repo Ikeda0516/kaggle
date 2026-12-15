@@ -1,0 +1,7 @@
+# 11-25 H-MULTIARM-2 (PLAN.md): the weak positives of round 1 (g1 phys0 +0.0028; g3 apx_k6, nnlam02 ~+0.0014; g2 prior2x +0.0013) combined; 'base' = unchanged
+phys0	PHYSICAL = True=>PHYSICAL = False
+p0_apx6	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6
+p0_nn02	PHYSICAL = True=>PHYSICAL = False	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+p0_apx6_nn02	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+p0_apx6_nn02_pr2	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.24, 0.24, 0.24
+apx6_nn02	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2

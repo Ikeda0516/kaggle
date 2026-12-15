@@ -1,0 +1,10 @@
+# 11-24 H-MULTIARM-1 (PLAN.md): post-processing arms of the 0.505 notebook in one run (tools/multiarm.py); 'base' = unchanged
+frag0	FRAG_ON_V2 = True=>FRAG_ON_V2 = False
+pop0	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.0, 0.12, 0.12
+np0	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.0
+spec0	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.12, 0.0, 0.12
+prior2x	POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12=>POP_W, SPEC_W, NP_W = 0.24, 0.24, 0.24
+gate070	LIB_HIT_GATE = 0.78=>LIB_HIT_GATE = 0.70
+gate090	LIB_HIT_GATE = 0.78=>LIB_HIT_GATE = 0.90
+pin0	PIN_OLD_LEADER = True=>PIN_OLD_LEADER = False
+ofill0	OUTSIDER_FILL = True=>OUTSIDER_FILL = False

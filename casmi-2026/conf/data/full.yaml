@@ -1,0 +1,4 @@
+# The whole train.parquet: submissions only, never a CV score
+name: full
+train: ${paths.data}/train.parquet
+rows: null

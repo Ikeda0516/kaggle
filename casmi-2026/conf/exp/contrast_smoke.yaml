@@ -1,0 +1,11 @@
+# @package _global_
+# One epoch on 20,000 rows: does everything run end to end?
+defaults:
+  - override /model: contrast
+  - override /data: smoke
+  - override /eval: none
+
+model:
+  epochs: 1
+track:
+  experiment: smoke

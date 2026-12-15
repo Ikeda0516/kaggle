@@ -1,0 +1,9 @@
+# @package _global_
+# Only the Trust CV v4 scoring of finished arms (no training)
+defaults:
+  - override /model: none
+  - override /data: none
+  - override /eval: arms_v4
+
+name: ${eval.tag}_v4
+steps: [eval]

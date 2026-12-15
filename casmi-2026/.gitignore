@@ -1,0 +1,53 @@
+# H-TOOLING (PLAN.md 11-29): code and documents only.
+# State, results, downloads
+logs/
+jobq/
+competition/
+past_comp/
+bak_md/
+# oof/: only the small judgement tables (user 11-29); no per-molecule files
+oof/*
+!oof/*.tsv
+# Untrusted output of the unattended runs
+exp/ideas/
+research/auto/
+# Data, weights, databases
+*.parquet
+*.npz
+*.npy
+*.pt
+*.pkl
+*.ckpt
+*.duckdb
+*.duckdb.*
+*.sqlite
+*.db
+*.zip
+*.tar
+*.gz
+# Experiment outputs
+mlruns/
+outputs/
+multirun/
+# Caches
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.venv/
+*.log
+# Settings and secrets
+.claude/*
+!.claude/skills/
+kaggle.json
+.env
+.env.*
+*.pem
+*.key
+*token*.txt
+# Fetched pages
+research/kaggle/base_docs/
+oof/allnb*
+
+# 12-16: a paper PDF (third-party, kept locally only)
+pdfs/

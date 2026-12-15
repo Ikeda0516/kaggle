@@ -1,0 +1,2 @@
+# 11-28 trip runs (PLAN.md 登録 H-TRIP): the 0.505 notebook with P5 off in its cell (budget 0) besides the base
+p5off	_P5_BUDGET_S = 5400.0           # whole step in the scoring run (rerun + merge); past it the parent file is kept=>_P5_BUDGET_S = 0.0           # whole step in the scoring run (rerun + merge); past it the parent file is kept

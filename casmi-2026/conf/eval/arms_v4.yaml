@@ -1,0 +1,7 @@
+# oof/armsp5_<tag>_<set>.parquet scored with Trust CV v4.
+# compute: the sets that exp/2026-11-28/arms_p5.py scores first
+kind: arms
+tag: ma5
+compute: null
+ref: rr_base
+arms: [rr_base_p5]

@@ -1,0 +1,10 @@
+# 11-26 H-MULTIARM-3 (PLAN.md): neighbours of the EXP-097 candidate c = p0_apx6_nn02 (PHYSICAL False, K_PEAKS 6, NNET_LAM 0.2); 'base' = unchanged
+c	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+c_k5	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 5	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+c_k8	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 8	_NNET_LAM = 0.35=>_NNET_LAM = 0.2
+c_nn01	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.1
+c_nn0	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_ON = True=>_NNET_ON = False
+c_tau085	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	    TAU = 0.80          # Minimum cosine similarity for direct Rank-1 hit=>    TAU = 0.85
+c_tau075	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	    TAU = 0.80          # Minimum cosine similarity for direct Rank-1 hit=>    TAU = 0.75
+c_t2068	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	    TIER2_TAU = 0.72    # ours: [TIER2_TAU, TAU) -> rank 2 (rank 1 kept)=>    TIER2_TAU = 0.68
+c_aplam1	PHYSICAL = True=>PHYSICAL = False	    K_PEAKS = 4         # Minimum matching peaks=>    K_PEAKS = 6	_NNET_LAM = 0.35=>_NNET_LAM = 0.2	_AP_LAM = 0.5            # weight of the pattern log-likelihood=>_AP_LAM = 1.0

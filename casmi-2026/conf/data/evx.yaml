@@ -1,0 +1,4 @@
+# The leak-free train of the CV sets (DL-BoxII only)
+name: evx
+train: /var/tmp/casmi_base/in/evx_comp/train.parquet
+rows: null

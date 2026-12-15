@@ -1,0 +1,6 @@
+# tools/contrast.py train
+name: contrast
+kind: contrast
+epochs: 30
+iso: false
+device: null

@@ -1,0 +1,28 @@
+# H-TOOLING Phase 3 (PLAN.md 11-29). Usage: docs/tooling.md
+defaults:
+  - model: contrast
+  - data: evx
+  - eval: none
+  - _self_
+
+seed: 0
+name: ${model.name}_${data.name}_s${seed}
+steps: [train, eval]
+
+paths:
+  repo: ${oc.env:CASMI_REPO,/mnt/c/Users/xlq/large/kg/casmi}
+  work: /home/yuma/kg/casmi/work
+  data: /home/yuma/kg/casmi/data
+
+track:
+  experiment: casmi
+  note: ""
+
+hydra:
+  run:
+    dir: ${paths.work}/hydra/runs/${now:%m%d_%H%M%S}_${hydra.job.name}
+  sweep:
+    dir: ${paths.work}/hydra/multi/${now:%m%d_%H%M%S}_${hydra.job.name}
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false

@@ -1,0 +1,308 @@
+# H-TOOLING (PLAN.md 11-29). Python packages for the heavy work (torch,
+# pandas, RDKit, ...) live in the Docker image casmi:cu128, not here.
+[project]
+name = "casmi"
+version = "0.0.0"
+requires-python = "==3.13.*"
+dependencies = []
+
+[dependency-groups]
+tools = [
+    "ruff==0.17.6",
+    "polars==2.2.0",
+    "duckdb==2.0.1",
+    "hydra-core==1.3.8",
+    "mlflow==3.18.0",
+]
+
+[tool.uv]
+package = false
+# The versions that the image already holds (they must not move).
+constraint-dependencies = [
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "annotated-doc==0.0.5",
+    "annotated-types==0.8.0",
+    "anyio==4.15.1",
+    "attrs==26.1.0",
+    "certifi==2026.7.22",
+    "charset-normalizer==3.5.2",
+    "click==8.5.0",
+    "cloudpickle==3.1.2",
+    "frozenlist==1.8.0",
+    "h11==0.16.0",
+    "idna==3.20",
+    "jinja2==3.1.6",
+    "joblib==1.6.0",
+    "markupsafe==3.0.3",
+    "multidict==7.1.0",
+    "narwhals==2.27.1",
+    "numpy==2.5.4",
+    "packaging==26.3",
+    "pandas==3.0.6",
+    "pillow==13.0.0",
+    "propcache==0.5.4",
+    "protobuf==7.36.2",
+    "pyarrow==26.0.0",
+    "pydantic==2.14.1",
+    "pydantic-core==2.50.1",
+    "python-dateutil==2.9.0.post0",
+    "python-dotenv==1.2.4",
+    "pyyaml==6.0.3",
+    "requests==2.34.2",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "six==1.17.0",
+    "threadpoolctl==3.7.0",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.4",
+    "urllib3==2.8.0",
+    "yarl==1.25.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 79
+# Everything runs on Python 3.13; the older grammar keeps the formatter
+# from rewriting quotes inside f-strings.
+target-version = "py310"
+extend-exclude = [
+    "*.ipynb",
+    "exp/ideas",
+    "research/agentpack_sample",
+    "research/auto",
+    "competition",
+    "past_comp",
+    "bak_md",
+]
+
+# PEP 8: pycodestyle (E, W), pep8-naming (N), pyflakes (F), imports (I).
+# No rule is ignored; exceptions are per line, with a reason.
+[tool.ruff.lint]
+select = ["E", "W", "N", "F", "I"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+# The grammar target is older than the interpreter (3.13).
+[tool.ruff.lint.isort]
+extra-standard-library = ["tomllib"]
+
+# The migration that is left (H-TOOLING stage 2, from 12-04): files written
+# before 11-29, each with exactly the rules it still breaks. New files get
+# no entry; `make lint` prints how much is left. Only ever remove lines.
+[tool.ruff.lint.per-file-ignores]
+"exp/2026-11-16/agg_v2.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/bench_speed.py" = ["E401", "E501", "E741", "F401", "F841", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/build_c.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-16/build_ft_work.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/build_work_p10k.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/build_work_p128.py" = ["E401", "E501", "F841", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/build_work_sim.py" = ["E401", "E501", "I001", "N806", "W505"]
+"exp/2026-11-16/c_cid.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/canon_keys.py" = ["E401", "E501", "F401", "I001", "N812", "W505"]
+"exp/2026-11-16/cv_libsearch.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-16/dl_files.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/eda.py" = ["E401", "E501", "F401", "I001", "W505"]
+"exp/2026-11-16/ens_v2.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/fuse_v2.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-16/gen1.py" = ["E401", "E501", "E731", "F841", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/gen_merge.py" = ["E401", "E501", "E741", "I001", "N803", "N806", "N812", "W505"]
+"exp/2026-11-16/instr.py" = ["E401", "E501", "F401", "I001", "W505"]
+"exp/2026-11-16/judge_fp.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/judge_fp3.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/judge_fp4.py" = ["E401", "E501", "I001", "N803", "N806", "N812", "W505"]
+"exp/2026-11-16/mass_err.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/medal_mc.py" = ["E401", "E501", "I001", "N806", "W505"]
+"exp/2026-11-16/noise_floor.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/prep_cen.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-16/prep_fp3.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-16/prep_fp_meta.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-16/prep_specs.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/pub_to_pred.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-16/pubcmp.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-16/struct_table.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-19/build_np2b.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-19/np2_filter.py" = ["E401", "E501", "F401", "I001", "W505"]
+"exp/2026-11-20/gl_pairs.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-20/icew.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-20/top2_judge.py" = ["E401", "E501", "F401", "I001", "N812", "W505"]
+"exp/2026-11-21/cmp_subs.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-21/known_pairs.py" = ["E401", "E402", "E501", "I001", "N812", "W505"]
+"exp/2026-11-21/known_sw.py" = ["E401", "E501", "F401", "I001", "N803", "N812", "W505"]
+"exp/2026-11-21/np_first.py" = ["E401", "E402", "E501", "I001", "N803", "N812", "W505"]
+"exp/2026-11-21/trainret2.py" = ["E401", "E501", "E741", "F401", "I001", "N803", "N806", "W505"]
+"exp/2026-11-22/cmp498.py" = ["E401", "I001"]
+"exp/2026-11-22/gnps_np2b2.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-23/cmp505.py" = ["E401", "I001"]
+"exp/2026-11-23/cmp505v498.py" = ["E401", "I001"]
+"exp/2026-11-23/cmpfuse.py" = ["E401", "I001"]
+"exp/2026-11-23/fuse.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-24/extlib2_filter.py" = ["E401", "E501", "F401", "I001", "W505"]
+"exp/2026-11-24/lbstat.py" = ["E401", "F401", "I001"]
+"exp/2026-11-24/msgpt_eval.py" = ["E401", "E501", "F401", "I001", "N812", "W505"]
+"exp/2026-11-24/msgpt_inputs.py" = ["E401", "E501", "F401", "I001", "N812", "W505"]
+"exp/2026-11-24/msgpt_leak.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-24/np2b2_fill.py" = ["E401", "E501", "F401", "I001", "W505"]
+"exp/2026-11-24/popx_eval.py" = ["E401", "E501", "E731", "E741", "I001", "N806", "N812", "W505"]
+"exp/2026-11-24/popx_keys.py" = ["E501", "W505"]
+"exp/2026-11-24/pubchem_pop.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-24/sjtu_get.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-24/stack505.py" = ["E401", "E501", "E741", "I001", "N806", "N812", "W505"]
+"exp/2026-11-24/sub_v4.py" = ["E501", "I001", "N812"]
+"exp/2026-11-24/subform_check.py" = ["E401", "E402", "E501", "F401", "I001", "N812", "W505"]
+"exp/2026-11-25/build_np3.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-25/clean_np3.py" = ["E401", "E501", "I001", "N803", "N812", "W505"]
+"exp/2026-11-25/flcmp.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-25/ma_judge.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-25/np_pool.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-25/stack_train.py" = ["E401", "E501", "F401", "I001", "N803", "N806", "N812", "W505"]
+"exp/2026-11-27/agentpack.py" = ["E401", "E501", "I001", "N803", "N806", "W505"]
+"exp/2026-11-27/build_nk.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-27/cmprun.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-27/cv2lib.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-27/stack509.py" = ["E401", "E501", "I001", "N812", "W505"]
+"exp/2026-11-27/stack_sim.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-27/v3check.py" = ["E401", "E501", "I001", "N803", "N806", "N812", "W505"]
+"exp/2026-11-27/vt_match.py" = ["E401", "E501", "E741", "F401", "I001", "W505"]
+"exp/2026-11-27/vt_peek.py" = ["E401", "I001"]
+"exp/2026-11-28/arms_p5.py" = ["E401", "E402", "E501", "I001", "N812", "W505"]
+"exp/2026-11-28/auto_report.py" = ["E401", "E501", "I001", "N806", "W505"]
+"exp/2026-11-28/build_b1n.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-28/build_evx.py" = ["E401", "E501", "I001", "W505"]
+"exp/2026-11-28/combo_arms.py" = ["E401", "E402", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-28/combo_eval.py" = ["E401", "E402", "E501", "I001", "N803", "N806", "N812", "W505"]
+"exp/2026-11-28/ct_decomp.py" = ["E401", "E402", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-28/ct_eval.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"exp/2026-11-28/tcv4.py" = ["E401", "E501", "I001", "N806", "W505"]
+"exp/2026-11-29/vtkeep_eval.py" = ["E401", "E402", "E501", "E731", "I001", "N812", "W505"]
+"tests/test_adductprior.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_agent_net.py" = ["E401", "E501", "E741", "I001", "W505"]
+"tests/test_agentjudge.py" = ["E401", "E501", "I001", "N802", "N803", "W505"]
+"tests/test_agentlab_gate.py" = ["E401", "E501", "I001", "N802", "N803", "W505"]
+"tests/test_agentpack.py" = ["E401", "E501", "F401", "I001", "N803", "N806", "W505"]
+"tests/test_agentpost.py" = ["E401", "E501", "E741", "I001", "W505"]
+"tests/test_autojudge.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_autosub_files.py" = ["E501", "I001", "N812", "N814", "W505"]
+"tests/test_c2mix.py" = ["E401", "E501", "E731", "F401", "I001", "N806", "N812", "W505"]
+"tests/test_casmi_agent_launch.py" = ["E401", "E501", "I001", "W505"]
+"tests/test_casmi_feed.py" = ["E501", "N812", "W505"]
+"tests/test_casmi_guard.py" = ["E401", "I001"]
+"tests/test_cbox.py" = ["E401", "E402", "E501", "F401", "I001", "N812", "W505"]
+"tests/test_clean_np3.py" = ["E501", "I001", "N812", "W505"]
+"tests/test_clmodel.py" = ["E401", "E501", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tests/test_contrast.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_cv2.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_cv2lib.py" = ["E401", "E501", "F401", "I001", "W505"]
+"tests/test_cv_queries.py" = ["E401", "E501", "F401", "I001", "W505"]
+"tests/test_cvtest.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_dbox.py" = ["E401", "E402", "E501", "E731", "I001", "N806", "N812", "W505"]
+"tests/test_derive.py" = ["E501", "E731", "I001", "N812", "W505"]
+"tests/test_dlbox_autopilot.py" = ["E401", "E501", "F401", "I001", "N802", "N803", "W505"]
+"tests/test_dreamsnet.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_extlib2_filter.py" = ["E401", "E402", "I001", "N812"]
+"tests/test_fastdata.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_flare.py" = ["E401", "E501", "F401", "I001", "N806", "N812", "W505"]
+"tests/test_fp10k.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_fpft.py" = ["E401", "E501", "F401", "F841", "I001", "N805", "N812", "W505"]
+"tests/test_fpmodel.py" = ["E401", "E501", "F401", "I001", "N806", "N812", "W505"]
+"tests/test_fprank.py" = ["E401", "E501", "F401", "I001", "N806", "N812", "W505"]
+"tests/test_fuse.py" = ["N812"]
+"tests/test_gbox.py" = ["E401", "E501", "I001", "W505"]
+"tests/test_gen_negs.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_gside.py" = ["E401", "E501", "I001", "W505"]
+"tests/test_idea_gate.py" = ["E401", "E501", "E741", "I001", "N812", "W505"]
+"tests/test_kit_train.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_kitlf_assemble509.py" = ["E401", "E501", "I001", "N803", "W505"]
+"tests/test_lbox.py" = ["E401", "E501", "I001", "W505"]
+"tests/test_libsearch.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_medal_mc.py" = ["E402", "E501", "I001", "N812", "W505"]
+"tests/test_metric.py" = ["E501", "I001", "N812", "W505"]
+"tests/test_mist_rr.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_mknb.py" = ["E401", "E402", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_mspred_data.py" = ["E401", "E501", "E741", "F401", "I001", "N812", "W505"]
+"tests/test_mspred_decoys.py" = ["E401", "E501", "F401", "I001", "N806", "N812", "W505"]
+"tests/test_multiarm.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_nbvar.py" = ["E401", "I001", "N812"]
+"tests/test_np67.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_npblock.py" = ["E401", "E402", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_p5drop.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_pc_negs.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_pcrank.py" = ["E401", "E501", "F401", "I001", "N806", "N812", "W505"]
+"tests/test_postrank.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_pub_12h_sh.py" = ["E401", "E501", "F401", "I001", "W505"]
+"tests/test_pubsel.py" = ["E401", "I001", "N812"]
+"tests/test_sim.py" = ["E501", "I001", "N812", "W505"]
+"tests/test_specs.py" = ["E401", "I001", "N806", "N812"]
+"tests/test_stack.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_stackapply.py" = ["E401", "E501", "I001", "N802", "N806", "N812", "W505"]
+"tests/test_stackfeat.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tests/test_subform.py" = ["E501", "N812", "W505"]
+"tests/test_swapnb.py" = ["E401", "E402", "E501", "I001", "N812"]
+"tests/test_trainlf.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tests/test_v3check.py" = ["E401", "E501", "I001", "N806", "W505"]
+"tests/test_worker_sh.py" = ["E401", "E501", "I001", "W505"]
+"tools/adductprior.py" = ["E401", "E501", "E731", "I001", "N803", "N806", "N812", "W505"]
+"tools/agentjudge.py" = ["E401", "E501", "E731", "E741", "I001", "N803", "N806", "W505"]
+"tools/agentlab_gate.py" = ["E401", "E501", "I001", "N806", "W505"]
+"tools/agentpost.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tools/autojudge.py" = ["E401", "E501", "E731", "E741", "F401", "I001", "N803", "N806", "N812", "W505"]
+"tools/autosub.py" = ["E401", "E501", "E741", "I001", "N812", "W505"]
+"tools/c2mix.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tools/casmi_feed.py" = ["E401", "E501", "E731", "E741", "I001", "N806", "W505"]
+"tools/cbox_unzip.py" = ["E401", "E501", "I001", "N818", "W505"]
+"tools/cl2.py" = ["E401", "E501", "E731", "I001", "N806", "N812", "W505"]
+"tools/clmodel.py" = ["E401", "E501", "E731", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tools/comp_pages.py" = ["E401", "E501", "E741", "I001", "W505"]
+"tools/contrast.py" = ["E401", "E501", "E731", "E741", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tools/cv2.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tools/cv_queries.py" = ["E401", "E501", "I001", "N806", "W505"]
+"tools/cvtest.py" = ["E401", "E501", "F841", "I001", "N806", "N812", "W505"]
+"tools/dbox_export.py" = ["E401", "E501", "I001", "N818", "W505"]
+"tools/dbox_seccomp.py" = ["E401", "E501", "I001", "W505"]
+"tools/derive.py" = ["E501", "E741", "I001", "N803", "W505"]
+"tools/dlbox_autopilot.py" = ["E401", "E501", "E741", "I001", "N806", "W505"]
+"tools/dreams_embed.py" = ["E401", "E501", "F401", "I001", "N806", "W505"]
+"tools/dreamsnet.py" = ["E401", "E501", "E741", "F401", "I001", "N803", "N806", "N812", "W505"]
+"tools/fastdata.py" = ["E501", "E731", "N805", "N806", "W505"]
+"tools/fetch_discussions.py" = ["E501", "F541", "I001", "W505"]
+"tools/flare.py" = ["E401", "E501", "E731", "E741", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tools/fp10k.py" = ["E501", "N806", "N813", "W505"]
+"tools/fpft.py" = ["E401", "E501", "E731", "I001", "N806", "N812", "W505"]
+"tools/fpmodel.py" = ["E401", "E501", "E731", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tools/fpnet_launch.py" = ["E401", "E501", "I001", "W505"]
+"tools/fprank.py" = ["E401", "E501", "E731", "F401", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tools/gen_negs.py" = ["E401", "E501", "I001", "N812", "W505"]
+"tools/hooks/casmi_guard.py" = ["E401", "E501", "I001", "W505"]
+"tools/idea_gate.py" = ["E401", "E501", "E731", "E741", "I001", "N806", "W505"]
+"tools/kget.py" = ["E401", "E501", "F401", "I001", "W505"]
+"tools/kget_solutions.py" = ["E401", "E501", "E731", "F401", "I001", "W505"]
+"tools/kit_train.py" = ["E401", "E501", "I001", "W505"]
+"tools/libsearch.py" = ["E501", "N803", "N806", "W505"]
+"tools/metric.py" = ["E501", "W505"]
+"tools/mist_box.py" = ["E401", "E501", "E731", "I001", "N806", "W505"]
+"tools/mist_rr.py" = ["E401", "E501", "E741", "I001", "N806", "N812", "W505"]
+"tools/mknb.py" = ["E401", "E501", "I001", "W505"]
+"tools/mspred_data.py" = ["E401", "E501", "F401", "I001", "W505"]
+"tools/mspred_decoys.py" = ["E401", "E501", "F401", "I001", "N803", "N812", "W505"]
+"tools/multiarm.py" = ["E401", "E501", "E741", "I001", "N806", "N812", "W505"]
+"tools/nbvar.py" = ["E401", "E501", "E741", "I001", "W505"]
+"tools/np67.py" = ["E401", "E501", "F401", "I001", "W505"]
+"tools/npblock.py" = ["E501", "F401", "N803", "W505"]
+"tools/p5drop.py" = ["E401", "E501", "F401", "I001", "N806", "W505"]
+"tools/pc_negs.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tools/pcrank.py" = ["E401", "E501", "E731", "I001", "N803", "N805", "N806", "N812", "W505"]
+"tools/postrank.py" = ["E501", "N803", "W505"]
+"tools/pub_fpnet_pred.py" = ["E401", "E501", "I001", "N806", "W505"]
+"tools/pubsel.py" = ["E401", "E501", "I001", "W505"]
+"tools/sim_glacier.py" = ["E401", "E501", "I001", "N806", "N812", "W505"]
+"tools/specs.py" = ["E501", "N803", "W505"]
+"tools/stack.py" = ["E401", "E501", "F401", "I001", "N803", "N806", "W505"]
+"tools/stackapply.py" = ["E401", "E501", "I001", "N803", "N806", "W505"]
+"tools/stackfeat.py" = ["E401", "E501", "E741", "I001", "N806", "W505"]
+"tools/subform.py" = ["E401", "E501", "F401", "I001", "N806", "W505"]
+"tools/swapnb.py" = ["E401", "E501", "I001", "W505"]
+"tools/trainlf.py" = ["E401", "E501", "F401", "I001", "W505"]

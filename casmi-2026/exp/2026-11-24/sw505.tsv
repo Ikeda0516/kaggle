@@ -1,0 +1,11 @@
+# 11-24 H-SW505 (PLAN.md): switch variants of the 0.505 notebook (tools/nbvar.py edits: whole config lines OLD=>NEW)
+ctl
+v8both	V8 = 'MASS'                   # 'MASS' | 'RR' | 'BOTH' | 'BASE' (the Version 22 rule exactly)=>V8 = 'BOTH'
+v8rr	V8 = 'MASS'                   # 'MASS' | 'RR' | 'BOTH' | 'BASE' (the Version 22 rule exactly)=>V8 = 'RR'
+prov1	PROVENANCE = False=>PROVENANCE = True
+phys0	PHYSICAL = True=>PHYSICAL = False
+resc3	CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)=>CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=3)
+# 11-27 02:30 H-WMID (PLAN.md): the neural reciprocal-rank-fusion weights (the upstream's Public-tuned 0.477 setting, never on Trust CV)
+wmid05	CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)=>CUSTOM = dict(w_top=0.25, w_mid=0.5, rescue=0)
+wmid10	CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)=>CUSTOM = dict(w_top=0.25, w_mid=1.0, rescue=0)
+wtop05	CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)=>CUSTOM = dict(w_top=0.5, w_mid=0.75, rescue=0)
