@@ -1,0 +1,62 @@
+11-27 23:30	a112723_tims_advval rc 0 0 | cvweights: candidate (closer to Public than uniform on all four)
+11-27 23:31	a112723_tims_advval rc 0 0 | cvweights: no (4/4 closer, 1/4 negative)
+11-27 23:37	a112719_bagadv rc 0 0 | cvweights: no (4/4 closer, 1/4 negative)
+11-27 23:41	a112719_contrast_rr rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0169 se 0.0042
+11-28 00:56	a112723_contrast_big rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0166 se 0.0044
+11-28 06:58	a112805_contrast_nk2f rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0129 se 0.0024
+11-28 08:15	a112807_molshift_w rc 0 0 | cvweights: no (2/4 closer, 1/4 negative)
+11-28 08:51	a112808_contrast_v3 rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0087 se 0.0015
+11-28 11:17	a112807_maxsim_rr rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0100 se 0.0012
+11-28 12:34	a112811_contrast_evx rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0094 se 0.0012
+11-28 15:43	a112812_maxsim_evx rc 0 0 | rerank: no (the gain is the dropped late candidates, not the model: exp - drop0 <= 2 SE) | pooled d +0.0091 se 0.0013
+11-28 19:25	a112819_frag_rr rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0096 se 0.0011
+11-29 08:14	a112907_calib_w rc 0 0 | cvweights: no (0/4 closer, 2/4 negative)
+11-29 08:19	a112907_analog_knn rc 0 0 | rerank: no | pooled d +0.0080 se 0.0011
+11-30 00:01	a112919_atomcloud rc 0 0 | rerank: no | pooled d +0.0080 se 0.0011
+11-30 13:00	a113007_invrank rc 0 0 | rerank: no | pooled d +0.0654 se 0.0050
+11-30 13:02	a113007_netprop rc 0 0 | rerank: no | pooled d +0.0081 se 0.0011
+11-30 21:08	a113019_fdrop rc 0 0 | rerank: no | pooled d +0.0651 se 0.0052
+12-01 11:45	a120107_gatefuse rc 0 0 | rerank: no | pooled d +0.0077 se 0.0011
+12-01 11:52	a120107_patterson rc 0 0 | rerank: no | pooled d +0.0077 se 0.0011
+12-01 21:24	a120119_cvbal rc 0 0 | cvweights: no (2/4 closer, 2/4 negative)
+12-02 08:18	a120207_cvq2 rc 0 0 | cvweights: no (1/4 closer, 2/4 negative)
+12-02 08:20	a120207_kmmcloud rc 1 0 | no output
+12-03 00:41	a120219_cvtop1prior rc 0 0 | cvweights: no (0/4 closer, 2/4 negative)
+12-03 08:51	a120307_nlgen rc 0 0 | rerank: no; cvweights: no (2/4 closer, 1/4 negative) | pooled d +0.0080 se 0.0011
+12-03 09:07	a120307_setgroup rc 0 0 | rerank: no | pooled d +0.0080 se 0.0011
+12-04 01:17	a120319_envplaus rc 0 0 | rerank: no | pooled d +0.0080 se 0.0011
+12-04 09:40	a120407_priorem rc 0 0 | rerank: no | pooled d +0.0608 se 0.0046
+12-04 10:19	a120407_vrexlist rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0483 se 0.0036
+12-04 22:17	a120419_logitadj rc 1 0 | no output
+12-05 09:53	a120507_tail1gbm rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0305 se 0.0024
+12-05 09:53	a120507_testmarg rc 0 0 | cvweights: no (2/4 closer, 2/4 negative)
+12-06 10:27	a120607_novelstrata rc 0 0 | cvweights: no (1/4 closer, 2/4 negative)
+12-06 11:00	a120607_pmirerank rc 0 0 | rerank: no | pooled d -0.0071 se 0.0031
+12-06 20:19	a120619_anchortilt rc 0 0 | cvweights: no (4/4 closer, 2/4 negative)
+12-08 13:41	a120707_priorctl rc 0 0 | rerank: no; cvweights: no (4/4 closer, 2/4 negative) | pooled d -0.3764 se 0.0091
+12-08 13:42	a120707_rulsif_pe rc 0 0 | cvweights: no (0/4 closer, 2/4 negative)
+12-08 13:51	a120719_fragiso rc 0 0 | rerank: no | pooled d +0.0079 se 0.0011
+12-08 15:29	a120807_isoset_rnd rc 0 0 | rerank: no | pooled d -0.0060 se 0.0025
+12-08 16:06	a120807_isoset rc 0 0 | rerank: no | pooled d -0.0031 se 0.0021
+12-08 18:27	a120816_isoaug rc 0 0 | rerank: no | pooled d +0.0007 se 0.0022
+12-08 19:07	a120814_isolong rc 0 0 | rerank: no | pooled d -0.0008 se 0.0022
+12-08 20:16	a120819_cvw_exposure rc 0 0 | cvweights: no (1/4 closer, 2/4 negative)
+12-09 08:40	a120907_blindaudit rc 0 0 | cvweights: no (3/4 closer, 2/4 negative)
+12-10 22:30	a120919_gtmix rc 0 0 | cvweights: no (2/4 closer, 2/4 negative)
+12-10 22:30	a121007_exclhung rc 1 0 | no output
+12-10 22:30	a121007_exclmf rc 1 0 | no output
+12-10 22:36	a121019_aglshift rc 0 0 | cvweights: no (1/4 closer, 2/4 negative)
+12-11 08:17	a121107_priorprobe rc 1 0 | no output
+12-11 08:17	a121107_specprobe rc 1 0 | no output
+12-11 20:17	a121119_blindprobe rc 0 0 | rerank: no; cvweights: no (3/4 closer, 2/4 negative) | pooled d -0.3578 se 0.0093
+12-12 08:17	a121207_lsetrank rc 1 0 | no output
+12-12 08:17	a121207_plaggr rc 1 0 | no output
+12-12 20:18	a121219_mbrcloud rc 2 2 | no output
+12-13 08:17	a121307_rrfmbr rc 2 2 | no output
+12-13 08:17	a121307_smlvote rc 2 2 | no output
+12-13 20:18	a121319_dsetmbr rc 2 2 | no output
+12-14 08:15	a121407_gateconsensus rc 0 0 | rerank: no | pooled d +0.0080 se 0.0011
+12-14 09:23	a121407_peakli rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0136 se 0.0015
+12-14 20:18	a121419_fragdecoy rc 0 0 | rerank: no | pooled d +0.0107 se 0.0025
+12-15 08:15	a121507_lf3rank rc 0 0 | rerank: candidate (provisional: Trust CV v3 not yet trusted; confirm on a fresh set) | pooled d +0.0412 se 0.0033
+12-15 08:16	a121507_slicewt rc 0 0 | cvweights: no (1/4 closer, 1/4 negative)

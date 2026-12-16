@@ -43,7 +43,8 @@ Kaggle のコードコンペ [Enveda CASMI 2026 - Molecule ID From Mass Spectra]
 | [PLAN.md](PLAN.md) → [docs/plan/](docs/plan/) | 日ごとの計画と事前登録（元の PLAN.md を日付ごとに分けたもの） |
 | [AGENTS.md](AGENTS.md)・[CLAUDE.md](CLAUDE.md) | 実装・実験・記録に使った AI エージェント（Claude Code）への指示書と、検証の罠の一覧 |
 | [docs/session.md](docs/session.md)・[docs/tooling.md](docs/tooling.md) | 作業の環境と道具の説明 |
-| [docs/results/](docs/results/) | DL-BoxII の最後の報告の写し（RankLab 12-07・最終の候補の Trust CV 12-15） |
+| [docs/results/](docs/results/) | 集計の表と報告（提出の一覧、部品の自動の判定、RankLab、最終の候補の Trust CV） |
+| [docs/past_competitions/](docs/past_competitions/) | 過去の類似コンペのまとめ（11-16）と、そこから組んだ実験計画 |
 
 ## フォルダ
 
