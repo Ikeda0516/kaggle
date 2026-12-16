@@ -38,4 +38,6 @@
 
 ## これから書き足すもの（12-16 以降）
 - **12-16 00:51 整理と公開版**（ユーザー 12-16「https://github.com/Ikeda0516/kaggle にcasmiのソースコードをpushして…」）: exp/2026-MM-DD・docs/plan/・README.md・RENAMES.tsv（コミット e222783 → 509ef0c → b2e876e）。公開版は /home/yuma/kg/casmi/publish/kaggle の clone にコミットずみ（658 ファイル、scan 0 件）。**push は、ユーザーが deploy key（~/.ssh/github_kaggle_deploy.pub）を repo の Settings → Deploy keys に「Allow write access」つきで登録するまで待つ**。セッションの cron が毎時 17 分に試す。
-- アカウントのメールの変更（yahoo → gmail）は GitHub の Web の設定でしかできないので、ユーザーに手順を伝えた。渡されたパスワードは使っていない。
+- （公開版では省略: アカウントの設定の話）
+- **12-16 10:06 push できた**: ユーザーが deploy key を登録した（「Add keyを行いました。」）→ 14708c9 を Ikeda0516/kaggle の main へ（59b3d03..14708c9）。API で casmi-2026/ の 19 項目が見えた。毎時の cron（de29d99e）は消した。
+- **12-16 15:52 サーバの CASMI のファイルを取り出して消した**（ユーザー「mdx-cpuやdlboxにあるcasmi関連のファイルを取り出して、削除または見栄えが良さそうなものはgitにpushしてください。」）: 漏れていた常駐コンテナ casmi-dlrt を止めて消した。結果・ログ・自分の重みと予測・古い記録（約 25 GB）を /home/yuma/kg/casmi/from_servers/ に写し、大きさを一覧と照らし合わせてから、DL-BoxII（約 97 GB。/home の空き 47 → 78 GB）と mdx（約 178 GB、mm は空）を消した。取り直せるもの（Kaggle と PubChem の取得物・環境・特徴量）は写していない。止めるスイッチは残した。DL-BoxII にしかなかったスクリプト 9 本は exp/ に足し（29203b9）、最後の報告 2 つを docs/results/ に置いて公開版に入れた。

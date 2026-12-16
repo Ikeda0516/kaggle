@@ -17,7 +17,7 @@ Kaggle **コードコンペ** [Enveda CASMI 2026 - Molecule ID From Mass Spectra
 - **ユーザー「止めてください。casmiコンペでGPUを二度と使わないでください。」**: CASMI では、どの GPU（手元・DL-BoxII・Kaggle・mdx）も二度と使わない。仕事を積まない、動かさない、起こし直さない。止めるスイッチを消さない。
 - 止めたもの（12-15 21:14〜21:16）:
   - 手元: logs/RUNTIME_STOP・jobq/{STOP,FEED_STOP,AUTO_STOP,GSIDE_STOP}・logs/ideas/STOP・logs/pub_runs/STOP。コンテナ casmi-runtime と casmi-agent-proxy は止めた。tools/dock.sh runtime は RUNTIME_STOP があると起動しない（NTL の keepalive が 2 分ごとに呼ぶため）。
-  - DL-BoxII: ~/casmi/jobq/{STOP,GSIDE_STOP,AUTO_STOP,FEED_STOP}・/var/tmp/casmi_base/ranklab/STOP を置いた。tmux の casmi_g0〜2・casmi_gs0〜2 はもうない。crontab の casmi-auto の行は `#CASMI-ENDED-1215` で無効にした（前の写しは ~/casmi/logs/crontab_before_1215_2115.txt）。
+  - DL-BoxII: ~/casmi/jobq/{STOP,GSIDE_STOP,AUTO_STOP,FEED_STOP}・/var/tmp/casmi_base/ranklab/STOP を置いた。tmux の casmi_g0〜2・casmi_gs0〜2 はもうない。crontab の casmi-auto の行は `#CASMI-ENDED-1215` で無効にした（前の写しは /home/yuma/kg/casmi/from_servers/dlbox/casmi/logs/crontab_before_1215_2115.txt）。12-16 15:45: 一覧から漏れていた常駐コンテナ casmi-dlrt（11-29 から。DLRT_STOP があり GPU は使っていなかった）を止め、15:52 にコンテナと像を消した。
 - 下の「GPU を常に埋める」などの決まりは、もう効かない（記録として残す）。CPU で読む・書く（振り返りなど）はしてよい。
 
 ## 期間と権限（2026-11-16 ユーザーの決定。経緯は NTL の PLAN.md「CASMI に集中する期間」）
@@ -86,4 +86,4 @@ Kaggle **コードコンペ** [Enveda CASMI 2026 - Molecule ID From Mass Spectra
 - **12-16 の整理**（tools/tidy_publish.py、テスト tests/test_tidy_publish.py）: `exp/dayMMDD` → `exp/2026-MM-DD`（参照もすべて書き換えた）、PLAN.md を日ごとに分けた（中身は元のまま）。古い名前との対応は `RENAMES.tsv`。
 - **公開版**: `tools/tidy_publish.py export /home/yuma/kg/casmi/publish/kaggle/casmi-2026` で書き出す（除くもの・置き換えは EXCLUDE・REDACT、scan が 0 件でなければ止まる）。そこは github.com/Ikeda0516/kaggle（**公開**）の clone で、push は repo だけに効く deploy key `~/.ssh/github_kaggle_deploy`（ユーザーが GitHub に登録してから使える）。
 - データ・重み・作業の特徴量は ext4 の **`/home/yuma/kg/casmi/`**（`data/`・`hf/` = HF_HOME・`work/`）。C: と D: は空きが少ない。
-- DL-BoxII は `~/casmi`。
+- **DL-BoxII と mdx の CASMI のファイルは 12-16 15:52 に消した**（ユーザー「mdx-cpuやdlboxにあるcasmi関連のファイルを取り出して、削除…」）。残したもの（結果・ログ・自分の重みと予測・古い記録）は `/home/yuma/kg/casmi/from_servers/`、消したものの一覧は `logs/cleanup_1216_servers.txt`。DL-BoxII に残るのは止めるスイッチ（~/casmi/jobq/*STOP・/var/tmp/casmi_base/ranklab/STOP）だけ、mdx の /large/GROUP/aaa/mm は空。

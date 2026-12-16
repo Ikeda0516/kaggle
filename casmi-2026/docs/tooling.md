@@ -5,6 +5,7 @@
 - **Ruff**: PEP 8（79 字、注釈と docstring は 72 字、E/W/N/F/I、外す規則なし）。`make lint`・`make format`。
   - 対象の文法は py310（動かす Python は全部 3.13。f-string の引用符を書き換えさせないため）。
   - 整形は構文木が前後で同じことを `tools/format_check.py` で確かめてから入れる。
+- （12-16: mdx の offload・archive と DL-BoxII の CASMI のファイルは消したので、下の戻し方はもう使えない。残したものは /home/yuma/kg/casmi/from_servers/、一覧は logs/cleanup_1216_servers.txt）
 - **空きを作る**: `tools/offload_mm.sh`（mdx の /large/GROUP/aaa/mm/offload へ送り、読み戻して照合してから消す）、`tools/vdfree.py`（DL-BoxII に同じ sha256 があるものだけ消す）。戻し方:
   - リポジトリのファイル: `make restore NAME=... FILE=...`
   - /home/yuma/kg/casmi のファイル: `bash tools/offload_mm.sh restore-data NAME PATH`
