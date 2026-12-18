@@ -1,15 +1,20 @@
 # CASMI 2026 — MS/MS スペクトルから分子の構造を当てる（Kaggle）
 
-Kaggle のコードコンペ [Enveda CASMI 2026 - Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)（2026-11〜12-14）に参加したときのコードと記録。チーム名は Ikeda0516。
+![Kaggle Bronze Medal (solo)](https://img.shields.io/badge/Kaggle-Bronze%20Medal%20%C2%B7%20Solo-cd7f32?logo=kaggle&logoColor=white)
+
+> 🥉 **銅メダル（ソロ参加）** — Private **685 位 / 7,276 チーム**（上位 9.4%）。2026-12-18 確定。
+
+Kaggle のコードコンペ [Enveda CASMI 2026 - Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)（2026-11〜12-14）に **1 人で** 参加したときのコードと記録。チーム名は Ikeda0516（メンバーは本人だけ）。
 
 ## 結果
 
 | 最終に選んだ提出 | Public | Private | 順位（Private） |
 |---|---|---|---|
-| 1 件目（s531 の系統） | 0.536 | **0.375** | **715 位 / 7,425 チーム**（銅メダルの線 742 位の内側） |
-| 2 件目（nostrat の系統） | 0.529 | 0.371 | （1,029 位相当） |
+| 1 件目（s531 の系統） | 0.536 | **0.375** | **685 位 / 7,276 チーム → 銅メダル**（銅の線は 727 位） |
+| 2 件目（nostrat の系統） | 0.529 | 0.371 | （995 位相当） |
 
-順位は 2026-12-15 の時点のもの。Kaggle による不正の検証の前で、まだ確定ではない。
+- 順位は 2026-12-18 に確定したもの（Kaggle の検証の後）。締切直後の暫定は 715 位 / 7,425 チームで、検証で除かれたチームの分だけ上がった。Public は 319 位（0.536）。
+- 取り方は [exp/2026-12-18/final_now.py](exp/2026-12-18/final_now.py)（Kaggle の API で順位表を全部読む）。
 
 ## 課題と評価
 - 約 400 分子・約 1,500 本の MS/MS スペクトル（Bruker timsTOF、付加イオン 10 種）について、分子ごとに候補の構造（SMILES）を 25 個まで、良い順に出す。
